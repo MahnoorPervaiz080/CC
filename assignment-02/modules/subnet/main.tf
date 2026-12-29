@@ -1,0 +1,41 @@
+variable "vpc_id" {}
+variable "subnet_cidr" {}
+variable "availability_zone" {}
+variable "env_prefix" {}
+variable "default_rtb_id" {}
+
+resource "aws_subnet" "public" {
+  vpc_id                  = var.vpc_id
+  cidr_block              = var.subnet_cidr
+  availability_zone       = var.availability_zone
+  map_public_ip_on_launch = true
+
+  tags = {
+    Name = "${var.env_prefix}-public-subnet"
+  }
+}
+
+resource "aws_internet_gateway" "igw" {
+  vpc_id = var.vpc_id
+
+  tags = {
+    Name = "${var.env_prefix}-igw"
+  }
+}
+
+resource "aws_default_route_table" "default" {
+  default_route_table_id = var.default_rtb_id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.igw.id
+  }
+
+  tags = {
+    Name = "${var.env_prefix}-default-rtb"
+  }
+}
+
+output "subnet_id" {
+  value = aws_subnet.public.id
+}
