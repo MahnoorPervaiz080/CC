@@ -15,4 +15,5 @@ Backend 1 (`i-07ec6d9bec10e034d`, `cc-assign02-backend-1`) manually stopped in t
 
 ### 4. Backend Failover (Backend 2 Responding)
 Refreshing `https://13.229.50.182` while Backend 1 is stopped automatically fails over to Backend 2 (`i-023d4e2c5cbdc75cd`, `10.0.1.46`) with zero downtime.
-<img width="1600" height="766" alt="WhatsApp Image 2026-12-29 at 9 24 51 PM" src="https://github.com/user-attachments/assets/ec564929-8e1c-4fc2-bc84-cf6144633c87" />
+<img width="876" height="501" alt="image" src="https://github.com/user-attachments/assets/f6ce2966-9ce1-4d4e-9e51-693a3b9c038a" />
+
